@@ -5,7 +5,7 @@ import zipfile
 
 root = Path(__file__).resolve().parents[1]
 version = re.search(r"^## Version: (.+)$", (root / "ForeverBossStats.toc").read_text(), re.MULTILINE).group(1).strip()
-output = root / "dist" / f"ForeverBossStats-{version}.zip"
+output = root / "dist" / f"ForeverBossMeter-{version}.zip"
 output.parent.mkdir(exist_ok=True)
 files = ["ForeverBossStats.toc", "Core.lua", "API.lua", "Announce.lua", "UI.lua",
          "README.md", "API.md", "CHANGELOG.md", "assets/icon.tga"]

@@ -1,4 +1,4 @@
-# Forever Boss Stats
+# Forever Boss Meter
 
 A World of Warcraft Forever addon that adds boss-fight views to Blizzard's
 built-in combat meter. Supports the Forever client with Interface **16001**.
@@ -24,7 +24,7 @@ Icons fit inside the rows, and bar widths follow meter resizing.
 2. Put its contents in `Interface/AddOns/ForeverBossStats` inside your Forever
    game directory. The folder must contain `ForeverBossStats.toc` directly;
    rename a downloaded `ForeverBossStats-main` folder to `ForeverBossStats`.
-3. Enable **Forever Boss Stats** in the AddOns list and enable Blizzard's combat
+3. Enable **Forever Boss Meter** in the AddOns list and enable Blizzard's combat
    meter in the game settings. Reload the UI; restart the game if the new addon
    has not been discovered.
 

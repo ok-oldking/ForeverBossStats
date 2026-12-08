@@ -416,6 +416,6 @@ SlashCmdList.FOREVERBOSSSTATS = function()
     ns.Capture()
     local windows = 0
     for _ in pairs(ns.windows) do windows = windows + 1 end
-    print(string.format("Forever Boss Stats: %d boss attempts, %d kills; attached to %d meter window(s).",
+    print(string.format("Forever Boss Meter: %d boss attempts, %d kills; attached to %d meter window(s).",
         #ns.Fights(), #ns.Fights("kills"), windows))
 end

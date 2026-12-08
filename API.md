@@ -1,4 +1,4 @@
-# Forever Boss Stats API, version 1
+# Forever Boss Meter API, version 1
 
 Available as `_G.ForeverBossStatsAPI` after the addon loads. Functions use **dot
 syntax**, for example `ForeverBossStatsAPI.GetFights("kills")`.

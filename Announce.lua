@@ -103,24 +103,24 @@ end
 function ns.Announce(window, channel, limit)
     channel = channel or ns.ReportChannel()
     if not channel or not Available(channel) then
-        print("Forever Boss Stats: Join the requested party or raid first.")
+        print("Forever Boss Meter: Join the requested party or raid first.")
         return false
     end
     if pending or GetTime() - lastReport < 10 then
-        print("Forever Boss Stats: Wait a few seconds before announcing again.")
+        print("Forever Boss Meter: Wait a few seconds before announcing again.")
         return false
     end
     local lines, err = ns.BuildReport(window, limit)
-    if not lines then print("Forever Boss Stats: " .. err); return false end
+    if not lines then print("Forever Boss Meter: " .. err); return false end
     local send = C_ChatInfo and C_ChatInfo.SendChatMessage or SendChatMessage
-    if not send then print("Forever Boss Stats: Chat is not available."); return false end
+    if not send then print("Forever Boss Meter: Chat is not available."); return false end
     lastReport, pending = GetTime(), true
     local function Send(index)
         if InCombatLockdown() or not Available(channel) then pending = false; return end
         local ok = pcall(send, lines[index], channel)
         if not ok then
             pending = false
-            print("Forever Boss Stats: The game blocked this announcement.")
+            print("Forever Boss Meter: The game blocked this announcement.")
             return
         end
         if index < #lines then C_Timer.After(0.7, function() Send(index + 1) end)

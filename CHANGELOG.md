@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- Publish the addon as Forever Boss Meter.
+- Preserve the addon folder, saved variables, and API names for compatibility.
+
 ## 1.2.0
 
 - Add an Announce button beside the boss-fights button.

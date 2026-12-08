@@ -1,4 +1,4 @@
-# Forever Boss Stats
+# Forever Boss Meter
 
 Boss-only filters and party/raid reports for Blizzard's combat meter in World
 of Warcraft Forever.
