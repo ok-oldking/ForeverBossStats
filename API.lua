@@ -1,5 +1,5 @@
 local _, ns = ...
-local api = { API_VERSION = 1, ADDON_VERSION = "1.1.1" }
+local api = { API_VERSION = 1, ADDON_VERSION = "1.2.0" }
 _G.ForeverBossStatsAPI = api
 
 -- Consumers receive plain copies: no cache references, metatables, or secret

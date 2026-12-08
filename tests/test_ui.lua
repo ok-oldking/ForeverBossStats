@@ -39,6 +39,7 @@ local function widget()
     self.SetJustifyH = function() end
     self.SetNormalTexture = function() end
     self.SetHighlightTexture = function() end
+    self.RegisterForClicks = function() end
     self.SetStatusBarTexture = function() end
     self.EnableMouse = function() end
     self.EnableMouseWheel = function() end
@@ -128,6 +129,8 @@ window.GetScrollBox = function(self) return self.scrollBox end
 window.GetSourceWindow = function() return source end
 window.GetCombatSession = nativeGetSession
 window.GetDamageMeterType = function(self) return self.meterType end
+window.GetSessionType = function(self) return self.type end
+window.GetSessionID = function(self) return self.id end
 window.GetBarHeight = function(self) return self.barHeight or 20 end
 window.GetBarSpacing = function() return 2 end
 window.GetTextScale = function(self) return self.textScale or 1 end
@@ -167,6 +170,7 @@ function root:CreateDivider() end
 function root:CreateRadio(text, selected, action)
     self.entries[#self.entries + 1] = { text = text, selected = selected, action = action }
 end
+function root:CreateButton(text, action) self.entries[#self.entries + 1] = { text = text, action = action } end
 MenuUtil = { CreateContextMenu = function(owner, fn) root.entries = {}; fn(owner, root) end }
 assert(loadfile(ADDON_PATH .. "/UI.lua"))("ForeverBossStats", ns)
 ns.Install()

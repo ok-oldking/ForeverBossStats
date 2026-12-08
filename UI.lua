@@ -28,6 +28,11 @@ local function PlaceButton(window)
     info.button:ClearAllPoints()
     info.button:SetPoint("RIGHT", anchor, "LEFT", -3, 0)
     info.button:SetSize(20, 20)
+    if info.announce then
+        info.announce:ClearAllPoints()
+        info.announce:SetPoint("RIGHT", info.button, "LEFT", -3, 0)
+        info.announce:SetSize(20, 20)
+    end
 end
 
 local function CloseView(window)
@@ -333,6 +338,33 @@ local function SetupWindow(window)
                 function() SelectView(window, "kills") end)
             root:CreateRadio(ALL, function() return info.mode == "all" end,
                 function() SelectView(window, "all") end)
+        end)
+    end)
+    local announce = CreateFrame("Button", nil, window)
+    info.announce = announce
+    announce:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIcon-Chat-Up")
+    announce:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
+    announce:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    announce:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:SetText("Announce Stats")
+        GameTooltip:AddLine("Left-click: report the top 5 to your party or raid.", 1, 1, 1, true)
+        GameTooltip:AddLine("Right-click: choose channel and top 5 or 10.", 1, 1, 1, true)
+        GameTooltip:AddLine("Uses the selected fight and stat category, after combat.", 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    announce:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    announce:SetScript("OnClick", function(self, mouseButton)
+        if mouseButton ~= "RightButton" then ns.Announce(window); return end
+        MenuUtil.CreateContextMenu(self, function(_, root)
+            root:CreateTitle("Announce Stats")
+            for _, entry in ipairs({ { "Party", "PARTY" }, { "Raid", "RAID" }, { "Instance Group", "INSTANCE_CHAT" } }) do
+                for _, count in ipairs({ 5, 10 }) do
+                    root:CreateButton(entry[1] .. " - Top " .. count, function()
+                        ns.Announce(window, entry[2], count)
+                    end)
+                end
+            end
         end)
     end)
     -- Secure post-hooks preserve native execution and only manage our widgets.

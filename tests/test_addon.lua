@@ -70,6 +70,7 @@ C_DamageMeter = {
 assert(loadfile(ADDON_PATH .. "/Core.lua"))("ForeverBossStats", ns)
 ns.Initialize()
 assert(loadfile(ADDON_PATH .. "/API.lua"))("ForeverBossStats", ns)
+assert(loadfile(ADDON_PATH .. "/Announce.lua"))("ForeverBossStats", ns)
 
 local passed = 0
 local function check(label, fn)
@@ -210,4 +211,6 @@ assert(loadfile(ADDON_PATH .. "/tests/test_ui.lua"))(ns, check, secret,
 assert(loadfile(ADDON_PATH .. "/tests/test_api.lua"))(ns, check, secret,
     function(value) combat = value end, addSession, advance,
     function() return apiCalls end, sessions)
+assert(loadfile(ADDON_PATH .. "/tests/test_announce.lua"))(ns, check, secret,
+    function(value) combat = value end, addSession, advance)
 print(string.format("%d behavior checks passed", passed))

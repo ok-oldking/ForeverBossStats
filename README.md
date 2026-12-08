@@ -43,6 +43,11 @@ heading to return. Use the mouse wheel to scroll longer lists.
 Choose **Normal Combat Stats**, choose an entry in the original session filter,
 or use the X when shown on the boss panel to return to the normal meter.
 
+The chat button beside the skull announces the selected fight and stat category
+to your group. Left-click reports the top five to party, raid, or instance chat
+automatically. Right-click selects a channel and the top five or ten entries.
+Announcements run after combat, with paced lines and a short repeat cooldown.
+
 `/bossstats` reports the tracked attempt count, kill count, and attached meter
 windows. After updating the addon, run `/reload`.
 
@@ -103,3 +108,7 @@ python tests/test_addon.py --blizzard-entry /path/to/DamageMeterEntry.lua
 Tests cover encounter association, totals, combat restrictions, native-method
 preservation, styling, API copies, missing data, callbacks, eviction, and Reset.
 An in-game check is still needed for client-specific encounter events and skins.
+
+Build a clean addon ZIP with `python scripts/package.py`. The archive is written
+to `dist/` with the required `ForeverBossStats` root folder. To regenerate the
+original project icon, install Pillow and run `python scripts/make_icon.py`.
