@@ -2,7 +2,7 @@
 ## Title: Forever Boss Stats
 ## Notes: Adds a boss-fights button to Blizzard's combat meter, with individual attempts, successful bosses, and all bosses.
 ## Author: Codex
-## Version: 1.1.0
+## Version: 1.1.1
 ## OptionalDeps: Blizzard_DamageMeter, NaowhForever_QoL, ElvUI
 ## SavedVariablesPerCharacter: ForeverBossStatsDB
 

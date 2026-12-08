@@ -15,6 +15,9 @@ style, colors, icons, height, spacing, text size, and number format. Native data
 getters and refresh functions are preserved. Other addons can query recorded
 boss data through the versioned [public API](API.md).
 
+Boss rows have a minimum height of 24 UI pixels and grow to fit larger text.
+Icons fit inside the rows, and bar widths follow meter resizing.
+
 ## Install
 
 1. Download or clone this repository.

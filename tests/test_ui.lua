@@ -29,6 +29,7 @@ local function widget()
     function self:SetVertexColor(...) self.color = { ... } end
     function self:SetTextScale(value) self.textScale = value end
     function self:GetTextScale() return self.textScale or 1 end
+    function self:GetFont() return "TestFont.ttf", self.fontSize or 14, "OUTLINE" end
     function self:CreateTexture() return widget() end
     function self:CreateFontString() return widget() end
     function self:SetScrollChild(child) self.child = child end
@@ -127,9 +128,9 @@ window.GetScrollBox = function(self) return self.scrollBox end
 window.GetSourceWindow = function() return source end
 window.GetCombatSession = nativeGetSession
 window.GetDamageMeterType = function(self) return self.meterType end
-window.GetBarHeight = function() return 20 end
+window.GetBarHeight = function(self) return self.barHeight or 20 end
 window.GetBarSpacing = function() return 2 end
-window.GetTextScale = function() return 1 end
+window.GetTextScale = function(self) return self.textScale or 1 end
 window.GetStyle = function(self) return self.barStyle or Enum.DamageMeterStyle.Default end
 window.GetNumberDisplayType = function(self) return self.numbers or Enum.DamageMeterNumbers.Compact end
 window.ShouldShowBarIcons = function(self) return self.icons ~= false end
@@ -139,6 +140,8 @@ window.SetStyle = function(self, value) self.barStyle = value end
 window.SetNumberDisplayType = function(self, value) self.numbers = value end
 window.SetShowBarIcons = function(self, value) self.icons = value end
 window.SetUseClassColor = function(self, value) self.classColors = value end
+window.SetBarHeight = function(self, value) self.barHeight = value end
+window.SetTextScale = function(self, value) self.textScale = value end
 window.scrollBox:SetAlpha(0.65)
 window.IsEditing = function(self) return self.editing end
 window.IsMinimized = function(self) return self.minimized end
@@ -229,6 +232,33 @@ check("Edit Mode style and icon settings update boss rows", function()
     window:SetUseClassColor(false)
     assert(not info.rows[1].isClassColorDesired)
     window:SetUseClassColor(true)
+end)
+check("short configured rows grow and class icons fit inside the fill", function()
+    window:SetBarHeight(15)
+    local row = info.rows[1]
+    assert(row:GetHeight() == 24)
+    assert(row.Icon:GetWidth() == 22 and row.Icon:GetHeight() == 22)
+    assert(info.rows[2].point[3] == -26)
+    assert(info.contentHeight == #info.rows * 26)
+    window:SetBarHeight(32)
+    assert(row:GetHeight() == 32 and row.Icon:GetHeight() == 30)
+    window:SetBarHeight(20)
+end)
+check("large text expands row height without cropping its icon", function()
+    window:SetTextScale(2)
+    local row = info.rows[1]
+    assert(row:GetHeight() >= 34 and row.Icon:GetHeight() == row:GetHeight() - 2)
+    window:SetTextScale(1)
+end)
+check("bar widths follow resizing even when fight data is unchanged", function()
+    info.scroller:SetWidth(425)
+    info.scroller.scripts.OnSizeChanged()
+    advance(0)
+    assert(info.content:GetWidth() == 425 and info.rows[1]:GetWidth() == 425)
+    info.scroller:SetWidth(300)
+    info.scroller.scripts.OnSizeChanged()
+    advance(0)
+    assert(info.rows[1]:GetWidth() == 300)
 end)
 if BLIZZARD_ENTRY_PATH then
     check("native number formatting honors Minimal, Compact, and Complete", function()

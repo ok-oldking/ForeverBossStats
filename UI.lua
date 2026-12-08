@@ -80,6 +80,15 @@ local function MakePanel(window, info)
     info.content = CreateFrame("Frame", nil, info.scroller)
     info.content:SetSize(200, 1)
     info.scroller:SetScrollChild(info.content)
+    info.scroller:SetScript("OnSizeChanged", function()
+        if info.resizeQueued or not (info.mode or info.id) then return end
+        info.resizeQueued = true
+        C_Timer.After(0, function()
+            info.resizeQueued = nil
+            info.renderKey = nil
+            ns.Render(window)
+        end)
+    end)
     info.scroller:EnableMouseWheel(true)
     info.scroller:SetScript("OnMouseWheel", function(self, delta)
         local height = ns.Number(self:GetHeight()) or 0
@@ -159,6 +168,27 @@ local function StyleRow(window, row, height)
     row:SetStyle(Setting(window, "GetStyle", Enum.DamageMeterStyle.Default))
     row:SetNumberDisplayType(Setting(window, "GetNumberDisplayType", Enum.DamageMeterNumbers.Compact))
     row:SetBackgroundAlpha(Setting(window, "GetBackgroundAlpha", 1))
+    -- The XML template fixes the icon at 24px independently of bar height.
+    -- Fit its container to the fill so small rows cannot crop the class icon.
+    local iconSize = math.max(1, height - 2)
+    row.Icon:SetSize(iconSize, iconSize)
+    row:GetIcon():ClearAllPoints()
+    row:GetIcon():SetAllPoints(row.Icon)
+end
+
+local function RowHeight(window, row)
+    local height = math.max(24, ns.Number(window:GetBarHeight()) or 20)
+    local scale = ns.Number(Setting(window, "GetTextScale", 1)) or 1
+    if row then
+        for _, font in ipairs({ row:GetName(), row:GetValue() }) do
+            if font.GetFont then
+                local _, size = font:GetFont()
+                size = ns.Number(size)
+                if size then height = math.max(height, math.ceil(size * scale) + 6) end
+            end
+        end
+    end
+    return height
 end
 
 local function SelectedSession(info, meterType)
@@ -219,18 +249,22 @@ function ns.Render(window)
     local showHeading = info.source ~= nil or #rows == 0
     info.heading:SetShown(showHeading)
     info.close:SetShown(showHeading)
-    info.scroller:ClearAllPoints()
-    info.scroller:SetPoint("TOPLEFT", 0, showHeading and -21 or -4)
-    info.scroller:SetPoint("BOTTOMRIGHT", 0, 2)
+    if info.showHeading ~= showHeading then
+        info.showHeading = showHeading
+        info.scroller:ClearAllPoints()
+        info.scroller:SetPoint("TOPLEFT", 0, showHeading and -21 or -4)
+        info.scroller:SetPoint("BOTTOMRIGHT", 0, 2)
+    end
     local width = ns.Number(info.scroller:GetWidth()) or 200
     info.content:SetWidth(math.max(1, width))
-    local height = ns.Number(window:GetBarHeight()) or 20
     local gap = ns.Number(window:GetBarSpacing()) or 2
     local pool = info.source and info.spellRows or info.sourceRows
     if info.rows ~= pool then
         for _, row in ipairs(info.rows) do row:Hide() end
         info.rows = pool
     end
+    local firstRow = #rows > 0 and Row(window, info, 1) or nil
+    local height = RowHeight(window, firstRow)
     for index, source in ipairs(rows) do
         local row = Row(window, info, index)
         row.data = source
